@@ -7,15 +7,20 @@ interface GroupFormProps {
 export const GroupForm: React.FC<GroupFormProps> = ({ onAddGroup }) => {
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
 
     setLoading(true);
+    setError('');
     try {
       await onAddGroup(name);
       setName('');
+    } catch (err) {
+      setError('Failed to add group. Please try again.');
+      console.error('Error adding group:', err);
     } finally {
       setLoading(false);
     }
@@ -33,6 +38,7 @@ export const GroupForm: React.FC<GroupFormProps> = ({ onAddGroup }) => {
       <button type="submit" disabled={loading}>
         {loading ? 'Adding...' : 'Add Group'}
       </button>
+      {error && <p className="form-error">{error}</p>}
     </form>
   );
 };

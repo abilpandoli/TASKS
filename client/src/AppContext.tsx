@@ -32,6 +32,7 @@ interface AppContextType {
   updateTask: (id: number, updates: any) => Promise<void>;
   deleteTask: (id: number) => Promise<void>;
   addGroup: (name: string) => Promise<void>;
+  deleteGroup: (id: number) => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -105,8 +106,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  const deleteGroup = async (id: number) => {
+    try {
+      await api.deleteGroup(id);
+      setGroups(groups.filter(g => g.id !== id));
+    } catch (err) {
+      console.error('Failed to delete group:', err);
+      throw err;
+    }
+  };
+
   return (
-    <AppContext.Provider value={{ tasks, groups, loading, fetchTasks, fetchGroups, addTask, updateTask, deleteTask, addGroup }}>
+    <AppContext.Provider value={{ tasks, groups, loading, fetchTasks, fetchGroups, addTask, updateTask, deleteTask, addGroup, deleteGroup }}>
       {children}
     </AppContext.Provider>
   );

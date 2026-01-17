@@ -21,7 +21,7 @@ const PasswordRequirements: React.FC<{ password: string }> = ({ password }) => {
       <ul className="requirements-list">
         <li className={checks.length ? 'met' : ''}>
           <span className="check-icon">✓</span>
-          At least 8 characters
+          At least 8 characters ({password.length}/8)
         </li>
         <li className={checks.uppercase ? 'met' : ''}>
           <span className="check-icon">✓</span>

@@ -57,6 +57,31 @@ router.post('/groups', auth as any, async (req: any, res) => {
   }
 });
 
+// Delete a group
+router.delete('/groups/:id', auth as any, async (req: any, res) => {
+  try {
+    const groupId = Number(req.params.id);
+    
+    // Verify ownership
+    const group = await prisma.taskGroup.findFirst({
+      where: { id: groupId, userId: req.user.id }
+    });
+
+    if (!group) {
+      return res.status(404).json({ error: 'Group not found' });
+    }
+
+    // Delete the group (cascade delete will handle tasks)
+    await prisma.taskGroup.delete({
+      where: { id: groupId }
+    });
+    
+    res.json({ message: 'Group deleted' });
+  } catch (e) {
+    res.status(500).json({ error: 'Failed to delete group' });
+  }
+});
+
 // Create a new task
 router.post('/', auth as any, async (req: any, res) => {
   try {

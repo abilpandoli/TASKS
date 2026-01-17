@@ -8,7 +8,7 @@ import { CalendarView } from './CalendarView';
 import { api } from './api';
 
 const AppContent: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
-  const { tasks, groups, loading, fetchTasks, fetchGroups, addTask, updateTask, deleteTask, addGroup } = useApp();
+  const { tasks, groups, loading, fetchTasks, fetchGroups, addTask, updateTask, deleteTask, addGroup, deleteGroup } = useApp();
   const [selectedDate, setSelectedDate] = useState(() => {
     const saved = localStorage.getItem('lastViewedDate');
     const date = saved ? new Date(saved) : new Date();
@@ -107,6 +107,13 @@ const AppContent: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
                     <div key={g.id} className="group-item">
                       <span className="group-name">📦 {g.name}</span>
                       <span className="group-count">{g.tasks.length}</span>
+                      <button
+                        className="delete-group-btn"
+                        onClick={() => deleteGroup(g.id)}
+                        title="Delete group"
+                      >
+                        🗑️
+                      </button>
                     </div>
                   ))
                 )}

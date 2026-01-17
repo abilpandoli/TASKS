@@ -73,6 +73,10 @@ class APIClient {
   createGroup(name: string) {
     return this.client.post('/tasks/groups', { name });
   }
+
+  deleteGroup(id: number) {
+    return this.client.delete(`/tasks/groups/${id}`);
+  }
 }
 
 export const api = new APIClient();
