@@ -6,6 +6,44 @@ interface AuthPageProps {
   onLogin: (token: string, userId: number) => void;
 }
 
+const PasswordRequirements: React.FC<{ password: string }> = ({ password }) => {
+  const checks = {
+    length: password.length >= 8,
+    uppercase: /[A-Z]/.test(password),
+    lowercase: /[a-z]/.test(password),
+    number: /[0-9]/.test(password),
+    special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password),
+  };
+
+  return (
+    <div className="password-requirements">
+      <p className="requirements-title">Password Requirements:</p>
+      <ul className="requirements-list">
+        <li className={checks.length ? 'met' : ''}>
+          <span className="check-icon">✓</span>
+          At least 8 characters
+        </li>
+        <li className={checks.uppercase ? 'met' : ''}>
+          <span className="check-icon">✓</span>
+          Uppercase letter (A-Z)
+        </li>
+        <li className={checks.lowercase ? 'met' : ''}>
+          <span className="check-icon">✓</span>
+          Lowercase letter (a-z)
+        </li>
+        <li className={checks.number ? 'met' : ''}>
+          <span className="check-icon">✓</span>
+          Number (0-9)
+        </li>
+        <li className={checks.special ? 'met' : ''}>
+          <span className="check-icon">✓</span>
+          Special character (!@#$%^&*)
+        </li>
+      </ul>
+    </div>
+  );
+};
+
 export const AuthPage: React.FC<AuthPageProps> = ({ onLogin }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,42 +74,64 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h1>TODO App</h1>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <input
+    <div className="auth-page">
+      <div className="auth-container">
+        <div className="auth-header">
+          <h1>📝 TODO App</h1>
+          <p>{isSignup ? 'Create Account' : 'Welcome Back'}</p>
+        </div>
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div className="form-field">
+            <label>Email</label>
+            <input
+              type="email"
+              placeholder="your@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+          <div className="form-field">
+            <label>Password</label>
+            <input
             type="password"
-            placeholder="Password"
+            placeholder="Enter secure password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? 'Loading...' : isSignup ? 'Sign Up' : 'Login'}
+            className={password ? 'has-value' : ''}
+            />
+          </div>
+          
+          {isSignup && password && <PasswordRequirements password={password} />}
+          
+          {error && <div className="error-message">{error}</div>}
+          
+          <button 
+            type="submit" 
+            disabled={loading}
+            className="auth-button"
+          >
+            {loading ? '⏳ Processing...' : isSignup ? '🔐 Create Account' : '🚀 Login'}
           </button>
         </form>
-        {error && <p className="error">{error}</p>}
-        <p>
-          {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <button
-            type="button"
-            className="link-button"
-            onClick={() => {
-              setIsSignup(!isSignup);
-              setError('');
-            }}
-          >
-            {isSignup ? 'Login' : 'Sign Up'}
-          </button>
-        </p>
+        
+        <div className="auth-footer">
+          <p>
+            {isSignup ? 'Already have an account? ' : "Don't have an account? "}
+            <button
+              type="button"
+              className="switch-auth-btn"
+              onClick={() => {
+                setIsSignup(!isSignup);
+                setError('');
+                setPassword('');
+              }}
+            >
+              {isSignup ? 'Login here' : 'Sign up'}
+            </button>
+          </p>
+        </div>
       </div>
     </div>
   );

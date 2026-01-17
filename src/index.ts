@@ -1,8 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-import authRoutes from './routes/auth.js';
-import taskRoutes from './routes/tasks.js';
+import authRoutes from './routes/auth';
+import taskRoutes from './routes/tasks';
 
 const app = express();
 const PORT = process.env.PORT || 3000;

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { PrismaClient } from '@prisma/client';
-import { auth } from '../middleware/auth.js';
+import { auth } from '../middleware/auth';
 
 const router = Router();
 const prisma = new PrismaClient();
@@ -60,11 +60,15 @@ router.post('/groups', auth as any, async (req: any, res) => {
 // Create a new task
 router.post('/', auth as any, async (req: any, res) => {
   try {
-    const { title, description, deadline, groupId } = req.body;
+    const { title, description, deadline, groupId, priority } = req.body;
     
     if (!title) {
       return res.status(400).json({ error: 'Task title required' });
     }
+
+    // Validate priority
+    const validPriorities = ['low', 'medium', 'high'];
+    const taskPriority = validPriorities.includes(priority) ? priority : 'medium';
 
     const task = await prisma.task.create({
       data: {
@@ -72,6 +76,7 @@ router.post('/', auth as any, async (req: any, res) => {
         description,
         deadline: deadline ? new Date(deadline) : null,
         groupId: groupId || null,
+        priority: taskPriority,
         userId: req.user.id
       },
       include: { group: true }
@@ -103,7 +108,7 @@ router.get('/:id', auth as any, async (req: any, res) => {
 // Update a task
 router.patch('/:id', auth as any, async (req: any, res) => {
   try {
-    const { title, description, completed, deadline, groupId } = req.body;
+    const { title, description, completed, deadline, groupId, priority } = req.body;
     
     // Verify ownership
     const existingTask = await prisma.task.findFirst({
@@ -114,15 +119,22 @@ router.patch('/:id', auth as any, async (req: any, res) => {
       return res.status(404).json({ error: 'Task not found' });
     }
 
+    // Validate priority if provided
+    const validPriorities = ['low', 'medium', 'high'];
+    const updateData: any = {};
+    
+    if (title !== undefined) updateData.title = title;
+    if (description !== undefined) updateData.description = description;
+    if (completed !== undefined) updateData.completed = completed;
+    if (deadline !== undefined) updateData.deadline = deadline ? new Date(deadline) : null;
+    if (groupId !== undefined) updateData.groupId = groupId;
+    if (priority !== undefined && validPriorities.includes(priority)) {
+      updateData.priority = priority;
+    }
+
     const task = await prisma.task.update({
       where: { id: Number(req.params.id) },
-      data: {
-        title: title !== undefined ? title : undefined,
-        description: description !== undefined ? description : undefined,
-        completed: completed !== undefined ? completed : undefined,
-        deadline: deadline !== undefined ? (deadline ? new Date(deadline) : null) : undefined,
-        groupId: groupId !== undefined ? groupId : undefined
-      },
+      data: updateData,
       include: { group: true }
     });
     

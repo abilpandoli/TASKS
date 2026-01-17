@@ -27,6 +27,7 @@ model Task {
   completed Boolean @default(false)
   deadline DateTime?
   groupId Int?
+  priority String @default("medium") // "low", "medium", "high"
   group TaskGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
   userId Int
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
