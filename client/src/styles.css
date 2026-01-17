@@ -691,7 +691,44 @@ button {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.task-banner {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  background: var(--surface-light);
+  border-left: 4px solid var(--primary);
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--text);
+  transition: all 0.2s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.task-banner:hover {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.task-banner.completed {
+  opacity: 0.6;
+}
+
+.task-banner.completed .task-title-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-title-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .task-count {

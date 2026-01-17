@@ -112,6 +112,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ tasks, onSelectDate,
       <div className="calendar-grid">
         {days.map((day, idx) => {
           const isEmpty = day.date.getTime() === 0;
+          const getPriorityColor = (priority?: string) => {
+            switch (priority) {
+              case 'high':
+                return '#ef4444';
+              case 'low':
+                return '#10b981';
+              default:
+                return '#f59e0b';
+            }
+          };
           return (
             <div
               key={idx}
@@ -122,56 +132,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ tasks, onSelectDate,
                 <>
                   <div className="day-number">{day.date.getDate()}</div>
                   <div className="day-tasks">
-                    {day.tasks.length > 0 && (
-                      <>
-                        <div className="task-count">{day.tasks.length} task{day.tasks.length !== 1 ? 's' : ''}</div>
-                        <div className="task-preview">
-                          {day.tasks.slice(0, 2).map(task => (
-                            <div key={task.id} className={`task-dot priority-${task.priority || 'medium'}`} title={task.title} />
-                          ))}
-                          {day.tasks.length > 2 && <span className="more-tasks">+{day.tasks.length - 2}</span>}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-          <div key={day} className="weekday">{day}</div>
-        ))}
-      </div>
-
-      <div className="calendar-grid">
-        {days.map((day, idx) => {
-          const isEmpty = day.date.getTime() === 0;
-          return (
-            <div
-              key={idx}
-              className={`calendar-day ${day.isToday ? 'today' : ''} ${day.isSelected ? 'selected' : ''} ${isEmpty ? 'other-month' : ''}`}
-              onClick={() => !isEmpty && onSelectDate(day.date)}
-            >
-              {!isEmpty && (
-                <>
-                  <div className="calendar-date">{day.date.getDate()}</div>
-                  <div className="calendar-tasks">
-                    {day.tasks.length > 0 && (
-                      <>
-                        {day.tasks.slice(0, 3).map((task, i) => (
-                          <div
-                            key={i}
-                            className={`task-dot ${task.priority || 'medium'}`}
-                            title={task.title}
-                          />
-                        ))}
-                        {day.tasks.length > 3 && <span className="more-tasks">+{day.tasks.length - 3}</span>}
-                      </>
-                    )}
+                    {day.tasks.map(task => (
+                      <div
+                        key={task.id}
+                        className={`task-banner ${task.completed ? 'completed' : ''}`}
+                        style={{ borderLeftColor: getPriorityColor(task.priority) }}
+                        title={task.title}
+                      >
+                        <span className="task-title-text">{task.title}</span>
+                      </div>
+                    ))}
                   </div>
                 </>
               )}

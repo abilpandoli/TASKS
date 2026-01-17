@@ -94,12 +94,12 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLogin }) => {
           <div className="form-field">
             <label>Password</label>
             <input
-            type="password"
-            placeholder="Enter secure password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className={password ? 'has-value' : ''}
+              type="password"
+              placeholder="Enter secure password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className={password ? 'has-value' : ''}
             />
           </div>
           

@@ -53,8 +53,8 @@ class APIClient {
     return this.client.get('/tasks');
   }
 
-  createTask(title: string, description?: string, deadline?: string, groupId?: number) {
-    return this.client.post('/tasks', { title, description, deadline, groupId });
+  createTask(title: string, description?: string, deadline?: string, groupId?: number, priority?: string) {
+    return this.client.post('/tasks', { title, description, deadline, groupId, priority });
   }
 
   updateTask(id: number, updates: any) {

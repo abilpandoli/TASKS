@@ -65,9 +65,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const addTask = async (title: string, description?: string, deadline?: string, groupId?: number) => {
+  const addTask = async (title: string, description?: string, deadline?: string, groupId?: number, priority?: string) => {
     try {
-      const response = await api.createTask(title, description, deadline, groupId);
+      const response = await api.createTask(title, description, deadline, groupId, priority);
       setTasks([...tasks, response.data]);
     } catch (err) {
       console.error('Failed to create task:', err);
